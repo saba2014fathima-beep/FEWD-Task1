@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VolunteerHub</title>
+    <style>
+        /* Color Palette: Peach (#FFCBA4), Teal (#4DB6AC), Yellow (#FFD54F) */
+
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #FFF8F0;
+            color: #333;
+        }
+
+        header {
+            background-color: #4DB6AC;
+            color: white;
+            padding: 15px 0;
+        }
+
+        header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1100px;
+            margin: auto;
+            padding: 0 20px;
+        }
+
+        header nav ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+        }
+
+        header nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        #hero {
+            background-color: #FFCBA4;
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        #hero h2 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        section {
+            padding: 50px 20px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .events-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .event-card {
+            background-color: #FFD54F;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            max-width: 400px;
+        }
+
+        input, textarea, button {
+            padding: 10px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            background-color: #4DB6AC;
+            color: white;
+            cursor: pointer;
+            border: none;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background-color: #3a8c83;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background-color: #FFCBA4;
+        }
+
+        .dashboard p {
+            font-size: 1.2em;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            header .container {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>VolunteerHub</h1>
+            <nav>
+                <ul>
+                    <li><a href="#events">Events</a></li>
+                    <li><a href="#register">Register</a></li>
+                    <li><a href="#dashboard">Dashboard</a></li>
+                    <li><a href="#create-event">Create Event</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section id="hero">
+        <div class="container">
+            <h2>Connect, Volunteer, Make a Difference</h2>
+            <p>Join local events and track your contributions as a volunteer.</p>
+        </div>
+    </section>
+
+    <section id="events">
+        <div class="container">
+            <h2>Upcoming Volunteering Events</h2>
+            <div class="events-list" id="eventsList">
+                <!-- Events will appear here via JS -->
+            </div>
+        </div>
+    </section>
+
+    <section id="register">
+        <div class="container">
+            <h2>User Registration</h2>
+            <form id="registerForm">
+                <input type="text" id="name" placeholder="Full Name" required>
+                <input type="email" id="email" placeholder="Email" required>
+                <button type="submit">Register</button>
+            </form>
+        </div>
+    </section>
+
+    <section id="dashboard">
+        <div class="container">
+            <h2>Volunteer Dashboard</h2>
+            <div class="dashboard">
+                <p>Total Hours: <span id="totalHours">0</span></p>
+                <p>Achievements: <span id="achievements">None</span></p>
+            </div>
+        </div>
+    </section>
+
+    <section id="create-event">
+        <div class="container">
+            <h2>Create Event</h2>
+            <form id="eventForm">
+                <input type="text" id="eventName" placeholder="Event Name" required>
+                <input type="date" id="eventDate" required>
+                <textarea id="eventDescription" placeholder="Event Description" required></textarea>
+                <button type="submit">Add Event</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 VolunteerHub. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        // Sample events
+        let events = [
+            {name: "Beach Cleanup", date: "2025-12-20", description: "Help clean the local beach."},
+            {name: "Tree Plantation", date: "2025-12-25", description: "Plant trees in the community park."}
+        ];
+
+        // Display events
+        function displayEvents() {
+            const eventsList = document.getElementById('eventsList');
+            eventsList.innerHTML = '';
+            events.forEach(event => {
+                const card = document.createElement('div');
+                card.className = 'event-card';
+                card.innerHTML = `<h3>${event.name}</h3>
+                                  <p><strong>Date:</strong> ${event.date}</p>
+                                  <p>${event.description}</p>`;
+                eventsList.appendChild(card);
+            });
+        }
+        displayEvents();
+
+        // Register user
+        document.getElementById('registerForm').addEventListener('submit', function(e){
+            e.preventDefault();
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            alert(`Registered Successfully!\nName: ${name}\nEmail: ${email}`);
+            document.getElementById('registerForm').reset();
+        });
+
+        // Create event
+        document.getElementById('eventForm').addEventListener('submit', function(e){
+            e.preventDefault();
+            const name = document.getElementById('eventName').value;
+            const date = document.getElementById('eventDate').value;
+            const desc = document.getElementById('eventDescription').value;
+            events.push({name: name, date: date, description: desc});
+            displayEvents();
+            alert('Event Added Successfully!');
+            document.getElementById('eventForm').reset();
+        });
+
+        // Dashboard dummy data
+        let totalHours = 10;
+        let achievements = "Completed 2 events";
+        document.getElementById('totalHours').innerText = totalHours;
+        document.getElementById('achievements').innerText = achievements;
+    </script>
+</body>
+</html>
+
